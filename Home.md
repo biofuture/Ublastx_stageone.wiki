@@ -1,4 +1,4 @@
-Welcome to the Ublastxv1.1 wiki!
+Welcome to the Ublastx_v1.1 wiki!
 
 To run Ublastx, users should download the stage one source code into local computer system and upload the generated files for stage two onto our Galaxy analysis platform. 
 
@@ -10,7 +10,7 @@ To run Ublastx, users should download the stage one source code into local compu
 ###clone source code into local computer
     git clone  git@github.com:biofuture/Ublastxv1.1_stageone.git  
 ###Prepare the meta-data file of your samples
- To run the stage one pipeline, users need to prepare relative meta-data file and put all the pair-end fastq file into one directory  
+ To run the stage one pipeline, users need to prepare relative meta-data.txt file and put all the pair-end fastq file into one directory  
 Example of meta-data file **meta-data.txt**  Tips:   
 * You need keep the first and second column's name as SampleID and Name
 * The SampleID are required to be numbers counting from 1 to 2 to 3 etc.
@@ -39,6 +39,9 @@ Then using another scripts, we will generate the files for stage two of Ublastx.
 * \<meta_data_in\> is the meta-data.txt
 * \<meta_data_out\> is the meta-data file for stage two analysis
 * \<extracted fasta\> is the potential reads from all users metagenomics datasets
+
+The example runs like this, in directory example/ after running stage one pipeline  
+`perl ../merge_extracted_fa_update_metadate.pl  inputfqs testoutdir meta-data.txt meta-data-online.txt extracted.merge.fasta`  
 
 ###Stage two pipeline on Galaxy system and download results
 
