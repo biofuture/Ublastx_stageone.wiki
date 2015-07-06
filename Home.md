@@ -23,7 +23,9 @@ SampleID | Name | Catergory | Librarysize
  1       | SWHIn | Influent  |         300  
  2       | SWHEf| Effluent  |         300
 
-###Run stage one pipeline
+###Stage one pipeline
+
+
 When meta-data.txt is prepared, then put all your fastq files into one directory in your local system (notice the name of your fastq files should be Name_1.fq and Name_2.fq). your can give -h to show the help information  
 
 `ublastx_v1.1_stage_one -i example -o testoutdir -m meta-data.txt -n 4`  
@@ -38,6 +40,7 @@ Then using another scripts, we will generate the files for stage two of Ublastx.
 * \<meta_data_out\> is the meta-data file for stage two analysis
 * \<extracted fasta\> is the potential reads from all users metagenomics datasets
 
-###Run stage two pipe on Galaxy system and download results
+###Stage two pipeline on Galaxy system and download results
+
 
 
