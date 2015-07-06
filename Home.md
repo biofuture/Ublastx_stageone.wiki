@@ -11,7 +11,7 @@ To run Ublastx, users should download the stage one source code into local compu
     git clone  git@github.com:biofuture/Ublastxv1.1_stageone.git  
 ###Prepare the meta-data file of your samples
  To run the stage one pipeline, users need to prepare relative meta-data file and put all the pair-end fastq file into one directory  
-Example of meta-data file  
+Example of meta-data file **meta-data.txt**  
     SampleID    Name    Catergory    Librarysize  
     1    SWH1    Influent    300  
     2    SWH2    Effluent    300  
