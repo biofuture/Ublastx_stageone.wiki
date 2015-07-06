@@ -1,4 +1,4 @@
-Welcome to the Ublastxv1.1 wiki!
+1. 1. 1. 1. 1. Welcome to the Ublastxv1.1 wiki!
 
 To run Ublastx, users should download the stage one source code into local computer system and upload the generated files for stage two onto our Galaxy analysis platform. 
 
@@ -42,15 +42,19 @@ Then using another scripts, we will generate the files for stage two of Ublastx.
 ###Stage two pipeline on Galaxy system and download results
 
 Go to http://147.8.134.193/ and using the module ARG_Annotation.  
-1. Using Get data module to upload the extracted fasta file and meta_data_out file generated in stage one into Galaxy
-2. Click ARG_Annotation and select your uploaded files
-3. For \"Column in Metadata:\" chose the column you want to classify your samples
+
+1. Using Get data module to upload the extracted fasta file and meta_data_out file generated in stage one into Galaxy  
+2. Click ARG_Annotation and select your uploaded files  
+3. For \"Column in Metadata:\" chose the column you want to classify your samples  
 
 Click submit and Good luck!
 
-After a while or so, you will notice that their are four files generated for your information.   
-1. PcoA figures of your samples and other environment samples
-2. Other three tabular mother tables which including the profile of ARGs type and sub type information, as long as with other environment samples mother table
+After a while or so, you will notice that their are four files generated for your information.  
+ 
+1. PcoA figures of your samples and other environment samples  
+2. Other three tabular mother tables which including the profile of ARGs type and sub type information, as long as with other environment samples mother table  
+
+
 
  
 
