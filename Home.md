@@ -1,4 +1,4 @@
-1. 1. 1. 1. 1. Welcome to the Ublastxv1.1 wiki!
+Welcome to the Ublastxv1.1 wiki!
 
 To run Ublastx, users should download the stage one source code into local computer system and upload the generated files for stage two onto our Galaxy analysis platform. 
 
