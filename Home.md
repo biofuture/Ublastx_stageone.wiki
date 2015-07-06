@@ -24,8 +24,10 @@ SampleID | Name | Catergory | Librarysize
  2       | SWHEf| Effluent  |         300
 
 ###Run stage one pipeline
-When meta-data.txt is prepared, then put all your fastq files into one directory in your local system (notice the name of your fastq files should be Name_1.fq and Name_2.fq).  
+When meta-data.txt is prepared, then put all your fastq files into one directory in your local system (notice the name of your fastq files should be Name_1.fq and Name_2.fq). your can give -h to show the help information  
+
 `ublastx_v1.1_stage_one -i example -o testoutdir -m meta-data.txt -n 4`
+
 ###Run stage two pipe on Galaxy system and download results
 
 
