@@ -12,9 +12,9 @@ To run Ublastx, users should download the stage one source code into local compu
 ###Prepare the meta-data file of your samples
  To run the stage one pipeline, users need to prepare relative meta-data file and put all the pair-end fastq file into one directory  
 Example of meta-data file **meta-data.txt**  
-    SampleID    Name    Catergory    Librarysize  
-    1    SWH1    Influent    300  
-    2    SWH2    Effluent    300  
+|SampleID | Name| Catergory| Librarysize  
+|1 |SWH1 |Influent |300  
+|2 |SWH2 |Effluent |300  
 ###Run stage one pipeline
 `ublastx_v1.1_stage_one -i example -o testoutdir -m meta-data.txt -n 4`
 
