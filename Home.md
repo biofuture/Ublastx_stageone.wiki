@@ -11,11 +11,12 @@ To run Ublastx, users should download the stage one source code into local compu
     git clone  git@github.com:biofuture/Ublastxv1.1_stageone.git  
 ###Prepare the meta-data file of your samples
  To run the stage one pipeline, users need to prepare relative meta-data file and put all the pair-end fastq file into one directory  
-Example of meta-data file **meta-data.txt**  
-Tips: 
+Example of meta-data file **meta-data.txt**  Tips:   
 * You need keep the first and second column's name as SampleID and Name
 * The SampleID are required to be numbers counting from 1 to 2 to 3 etc.
 * Category is the classification of your samples into groups and we will colored your samples in PcoA by this informaton
+* The meta-data table should be separated by tabular for each of the items and
+* The Name of each sample should be the fastq file names for your pair-end Illumina sequencing results, your fastq files automatically be recognized by Name_1.fq and Name_2.fq, so you need to keep the name consistent with your fq file name. 
 
 SampleID | Name | Catergory | Librarysize
 ---------|------|-----------|------------ 
