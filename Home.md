@@ -12,6 +12,10 @@ To run Ublastx, users should download the stage one source code into local compu
 ###Prepare the meta-data file of your samples
  To run the stage one pipeline, users need to prepare relative meta-data file and put all the pair-end fastq file into one directory  
 Example of meta-data file **meta-data.txt**  
+Tips: 
+* You need keep the first and second column's name as SampleID and Name
+* The SampleID are required to be numbers counting from 1 to 2 to 3 etc.
+* Category is the classification of your samples into groups and we will colored your samples in PcoA by this informaton
 
 SampleID | Name | Catergory | Librarysize
 ---------|------|-----------|------------ 
