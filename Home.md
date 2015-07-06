@@ -20,19 +20,20 @@ Example of meta-data file **meta-data.txt**  Tips:
 
 SampleID | Name | Catergory | Librarysize
 ---------|------|-----------|------------ 
- 1       | SWHIn | Influent  |         300  
- 2       | SWHEf| Effluent  |         300
+ 1       | STAS | ST  |         300  
+ 2       | SWHAS104 | SWH  |         300
 
 ###Stage one pipeline
 
-When meta-data.txt is prepared, then put all your fastq files into one directory in your local system (notice the name of your fastq files should be Name_1.fq and Name_2.fq). your can give -h to show the help information  
+When meta-data.txt is prepared, then put all your fastq files into one directory in your local system (notice the name of your fastq files should be Name_1.fq and Name_2.fq). your can give -h to show the help information. Examples could be found in source directory example, in example directory run test:   
 
-`ublastx_v1.1_stage_one -i example -o testoutdir -m meta-data.txt -n 4`  
+`../ublastx_v1.1_stage_one  -i inputfqs -o testoutdir -m meta-data.txt`  
 
-This step will search reads against Structural ARG database and 16 greengene nr91 OTUs database to identify potential ARG reads and 16S reads. This step will generated searching results files for each fastq.  
+This step will search reads against Structural ARG database and 16 greengene non-redundant 85 OTUs database to identify potential ARG reads and 16S reads. This step will generated searching results files for each fastq.  
  
 Then using another scripts, we will generate the files for stage two of Ublastx.   
-` perl merge_extracted_fa_update_metadate.pl  <Indir> <outdir> <meta_data_in> <meta_data_out> <extracted fasta>`
+` perl merge_extracted_fa_update_metadate.pl  <Indir> <outdir> <meta_data_in> <meta_data_out> <extracted fasta>`  
+
 * \<Indir\> is the input directory of your fastq files
 * \<outdir\> is the testourdir
 * \<meta_data_in\> is the meta-data.txt
