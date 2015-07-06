@@ -20,10 +20,11 @@ Example of meta-data file **meta-data.txt**  Tips:
 
 SampleID | Name | Catergory | Librarysize
 ---------|------|-----------|------------ 
- 1       | SWH1 | Influent  |         300  
- 2       | SWH2 | Effluent  |         300
+ 1       | SWHIn | Influent  |         300  
+ 2       | SWHEf| Effluent  |         300
 
 ###Run stage one pipeline
+When meta-data.txt is prepared, then put all your fastq files into one directory in your local system (notice the name of your fastq files should be Name_1.fq and Name_2.fq).  
 `ublastx_v1.1_stage_one -i example -o testoutdir -m meta-data.txt -n 4`
 ###Run stage two pipe on Galaxy system and download results
 
