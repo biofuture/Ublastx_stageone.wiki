@@ -15,8 +15,8 @@ Example of meta-data file **meta-data.txt**  Tips:
 * You need keep the first and second column's name as SampleID and Name
 * The SampleID are required to be numbers counting from 1 to 2 to 3 etc.
 * Category is the classification of your samples into groups and we will colored your samples in PcoA by this informaton
-* The meta-data table should be separated by tabular for each of the items and
-* The Name of each sample should be the fastq file names for your pair-end Illumina sequencing results, your fastq files automatically be recognized by Name_1.fq and Name_2.fq, so you need to keep the name consistent with your fq file name. 
+* The meta-data table should be separated by tabular for each of the items 
+* The Name of each sample should be the fastq file names for your pair-end Illumina sequencing data, your fastq files will automatically be recognized by Name_1.fq and Name_2.fq, so you need to keep the name consistent with your fq file name. 
 
 SampleID | Name | Catergory | Librarysize
 ---------|------|-----------|------------ 
@@ -24,7 +24,6 @@ SampleID | Name | Catergory | Librarysize
  2       | SWHEf| Effluent  |         300
 
 ###Stage one pipeline
-
 
 When meta-data.txt is prepared, then put all your fastq files into one directory in your local system (notice the name of your fastq files should be Name_1.fq and Name_2.fq). your can give -h to show the help information  
 
@@ -42,5 +41,16 @@ Then using another scripts, we will generate the files for stage two of Ublastx.
 
 ###Stage two pipeline on Galaxy system and download results
 
+Go to http://147.8.134.193/ and using the module ARG_Annotation.  
+1. Using Get data module to upload the extracted fasta file and meta_data_out file generated in stage one into Galaxy
+2. Click ARG_Annotation and select your uploaded files
+3. For \"Column in Metadata:\" chose the column you want to classify your samples
 
+Click submit and Good luck!
+
+After a while or so, you will notice that their are four files generated for your information.   
+1. PcoA figures of your samples and other environment samples
+2. Other three tabular mother tables which including the profile of ARGs type and sub type information, as long as with other environment samples mother table
+
+ 
 
