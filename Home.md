@@ -33,7 +33,7 @@ This step will search reads against Structural ARG database and 16 greengene nr9
 Then using another scripts, we will generate the files for stage two of Ublastx.   
 ` perl merge_extracted_fa_update_metadate.pl  <Indir> <outdir> <meta_data_in> <meta_data_out> <extracted fasta>`
 * \<Indir\> is the input directory of your fastq files
-* \<Outdir\> is the testourdir
+* \<outdir\> is the testourdir
 * \<meta_data_in\> is the meta-data.txt
 * \<meta_data_out\> is the meta-data file for stage two analysis
 * \<extracted fasta\> is the potential reads from all users metagenomics datasets
