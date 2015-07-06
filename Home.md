@@ -18,4 +18,7 @@ Example of meta-data file **meta-data.txt**
 ###Run stage one pipeline
 `ublastx_v1.1_stage_one -i example -o testoutdir -m meta-data.txt -n 4`
 
+###Run stage two pipe on Galaxy system and download results
+
+
 
