@@ -40,6 +40,7 @@ Then using another scripts, we will generate the files for stage two of Ublastx.
 * \<meta_data_out\> is the meta-data file for stage two analysis
 * \<extracted fasta\> is the potential reads from all users metagenomics datasets
 
+The above script will merged all the extracted potential ARG reads into one fasta file and add two column size of each sample (# of reads) and 16S copies (# of reads) into meta-data file to generate the meta_data_out 
 The example runs like this, in directory example/ after running stage one pipeline  
 `perl ../merge_extracted_fa_update_metadate.pl  inputfqs testoutdir meta-data.txt meta-data-online.txt extracted.merge.fasta`  
 
