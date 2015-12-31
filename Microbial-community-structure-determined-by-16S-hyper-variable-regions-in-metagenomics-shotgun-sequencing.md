@@ -1,10 +1,12 @@
+# Determine microbial community by extracting 16S rRNA gene hyper variable regions from shotgun sequencing metagnomics data set
+
 This page showed how to get the microbial community by 16S rRNA genes hyper variable regions extracted from metagenomics shotgun sequencing data set.
 
-Step 1: Constructing 16S rRNA gene hyper variable regions (HVRs)  database from Greengene database
+## Step 1: Constructing 16S rRNA gene hyper variable regions (HVRs)  database from Greengene database
 
  Greengene 5_13 was used to extract all the HVRs to construct the databases. 
 
-Step 2: Directly align metagenomics reads against HVRs database to extracted all reads belonging to the selected hyper variable regions.
+## Step 2: Directly align metagenomics reads against HVRs database to extracted all reads belonging to the selected hyper variable regions.
 
 **To accelerate the speed of the whole process and considering the main purpose of this task is to counting the cell numbers, we applied this direct searching strategy to determine the microbial community by one hyper variable region. The chosen of which hyper variable regions is relay on the sequencing strategies users used. For example, for a library size of 300 bps and 100 bps pair-end sequencing strategies, pair-end reads cannot be merged to make the reads longer. Only hyper variable region with equivalent length of 100 bps are appropriate for the work. However, for library size 450 bps and 300 bps pair-end sequencing strategy, the length of the merged sequences could be averagely 400 bps, so for this length, other longer hyper variable regions can be used to estimate the microbial community structure.**
 
@@ -12,4 +14,3 @@ Step 2: Directly align metagenomics reads against HVRs database to extracted all
   
 
 In order to obtain the cell numbers (a relative number based on the 16S numbers) in one metagenomics sequencing dataset. We extracted the 16S reads from metagenomics data 
-
