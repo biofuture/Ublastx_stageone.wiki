@@ -23,10 +23,14 @@ Database can be download form V2; V3; V4; V5; V6; V7; V8; V34; V56; V78
 In order to obtain the cell numbers (a relative number based on the 16S numbers) in one metagenomics sequencing dataset. We extracted the 16S reads from metagenomics data 
 
 
-## Copy number correction by Copywriter database
+## Copy number correction by Copywriter database and estimate cell number
 
   After obtain the microbial community structure information, the Copywriter Greengene database of Copy number of each lineage was used to correct the community information according to copy numbers information. 
 
     Perl copy_correct.pl <community.txt> <corrected_community.txt>
+
+    
+
+These functions are all incorporated into the Ublastx_Stage_one pipeline as parameters 
 
 
