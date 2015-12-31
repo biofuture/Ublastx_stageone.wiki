@@ -26,6 +26,7 @@ In order to obtain the cell numbers (a relative number based on the 16S numbers)
 ## Copy number correction by Copywriter database
 
   After obtain the microbial community structure information, the Copywriter Greengene database of Copy number of each lineage was used to correct the community information according to copy numbers information. 
-Perl copy_correct.pl <community.txt> <corrected_community.txt>
+
+ Perl copy_correct.pl <community.txt> <corrected_community.txt>
 
 
