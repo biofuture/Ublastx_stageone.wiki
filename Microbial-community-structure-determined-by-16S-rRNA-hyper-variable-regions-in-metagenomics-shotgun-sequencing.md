@@ -21,8 +21,9 @@ Database can be download form V2; V3; V4; V5; V6; V7; V8; V34; V56; V78
 ### Directly align metagenomics reads against HVRs database to extracted all reads belonging to the selected hyper variable regions.
 
 **Notice:**  
-**To accelerate the speed of the whole process and considering the main purpose of this task is to counting the cell numbers, we applied this direct searching strategy to determine the microbial community by one hyper variable region. The chosen of which hyper variable regions is relay on the sequencing strategies users used. For example, for a library size of 300 bps and 100 bps pair-end sequencing strategies, pair-end reads cannot be merged to make the reads longer. Only hyper variable region with equivalent length of 100 bps are appropriate for the work. However, for library size 450 bps and 300 bps pair-end sequencing strategy, the length of the merged sequences could be averagely 400 bps, so for this length, other longer hyper variable regions can be used to estimate the microbial community structure.**
+**To accelerate the speed of the whole process and considering the main purpose of this task is to count the cell numbers, we apply a direct searching strategy to determine the microbial community by one hyper variable region. The chosen of which hyper variable region is relay on the sequencing strategies users apply. For example, for a library size of 300 bps and 100 bps pair-end sequencing strategy, pair-end reads cannot be merged to make the reads longer. Only hyper variable region with equivalent length of 100 bps are appropriate to extract from this data set. However, for library size of 450 bps and 300 bps Illumina Miseq pair-end sequencing strategy, the length of the merged sequences could be averagely 400 bps, so for this data set, other longer hyper variable regions like (V3, V4, V8) can be extracted to estimate the microbial community structure.** 
 
+Noticeably, the SSUsearch applied a multi-sequence alignment (MSA) strategy to align all the 16S reads to whole  length of template 16S and then using the E. coli template hyper variable regions location to extract all those sequences aligned. Then using OTU based methods to get the microbial community information. Here we used a much more direct and simpler strategy without MSA since can be more quick in searching.
 
   
 
@@ -39,10 +40,3 @@ In order to obtain the cell numbers (a relative number based on the 16S numbers)
 
 These functions are all incorporated into the Ublastx_Stage_one pipeline as parameters 
 
-
-
-***
-
-***
-
-***
