@@ -4,15 +4,21 @@
 
 ## Determine microbial community by extracting 16S rRNA gene hyper variable regions from shotgun metagnomics sequencing
 
-### Step 1: Constructing 16S rRNA gene hyper variable regions (HVRs)  database from Greengene database
- To extract all the HVRs from Greengene database, we 
+### Constructing 16S rRNA gene hyper variable regions (HVRs)  database from Greengene database
+ Using literature reported primer sets to extract all the HVRs from Greengene database. The primer set list as follows:
+ 
+    Perl extract_HVRs.pl <Primer_Set.txt> <input.gg_13_5.fa> <output.hyper.xx.fa>
+
+ De-replicate of each hyper variable regions and generate hyper variable regions taxonomy information based on local common ancestor (LCA) algorithm
+
+     
 
  Greengene 5_13 was used to extract all the HVRs to construct the databases. 
 
 
 Database can be download form V2; V3; V4; V5; V6; V7; V8; V34; V56; V78
 
-### Step 2: Directly align metagenomics reads against HVRs database to extracted all reads belonging to the selected hyper variable regions.
+### Directly align metagenomics reads against HVRs database to extracted all reads belonging to the selected hyper variable regions.
 
 **Notice:**  
 **To accelerate the speed of the whole process and considering the main purpose of this task is to counting the cell numbers, we applied this direct searching strategy to determine the microbial community by one hyper variable region. The chosen of which hyper variable regions is relay on the sequencing strategies users used. For example, for a library size of 300 bps and 100 bps pair-end sequencing strategies, pair-end reads cannot be merged to make the reads longer. Only hyper variable region with equivalent length of 100 bps are appropriate for the work. However, for library size 450 bps and 300 bps pair-end sequencing strategy, the length of the merged sequences could be averagely 400 bps, so for this length, other longer hyper variable regions can be used to estimate the microbial community structure.**
