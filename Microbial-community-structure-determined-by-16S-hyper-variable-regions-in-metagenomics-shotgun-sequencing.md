@@ -1,4 +1,6 @@
 
+***
+
 
 ## Determine microbial community by extracting 16S rRNA gene hyper variable regions from shotgun metagnomics sequencing
 
@@ -34,3 +36,9 @@ In order to obtain the cell numbers (a relative number based on the 16S numbers)
 These functions are all incorporated into the Ublastx_Stage_one pipeline as parameters 
 
 
+
+***
+
+***
+
+***
