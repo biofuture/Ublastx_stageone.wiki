@@ -7,9 +7,18 @@
 ### Constructing 16S rRNA gene hyper variable regions (HVRs)  database from Greengene database
  Using literature reported primer sets to extract all the HVRs from Greengene database. The primer set list as follows:
  
-    Perl extract_HVRs.pl <Primer_Set.txt> <input.gg_13_5.fa> <output.hyper.xx.fa>
+    perl  extract_HVRs.pl  v6.primer.txt gg_13_5.fasta gg_13_5.v6.output.fa  gg_13_5.v6.notmatch.fa
 
- De-replicate of each hyper variable regions and generate hyper variable regions taxonomy information based on local common ancestor (LCA) algorithm
+For all the 1,262,986 16S rRNA sequences in Greengene_13_5 version, 1,063,001 sequences V6 region can be directly obtained by primer slice. For the rest 199,985 sequences, we did multi sequence alignment to a template E. coli SSU rRNA sequence (U00096) to extract the position with homogeneous from 967 to 1046 for V6.
+
+
+We merged the two data sets and do a de-replication to reduce the size of the V6 reference database by clustering the sequences into operational taxonomy units (OTUs) at similarity of 97 using Usearchv8. For each OTUs at 97 similarity we used a local common ancestral to determine its taxonomy assignment.  
+
+Finally, the database of Greengene V6 hyper variable regions can be downloaded here. V6.fa V6.taxonomy.txt
+
+
+
+De-replicate of each hyper variable regions and generate hyper variable regions taxonomy information based on local common ancestor (LCA) algorithm
 
      
 
