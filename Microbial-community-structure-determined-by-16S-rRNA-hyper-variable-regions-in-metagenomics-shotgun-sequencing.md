@@ -9,7 +9,7 @@
  
     perl  extract_HVRs.pl  v6.primer.txt gg_13_5.fasta gg_13_5.v6.output.fa  gg_13_5.v6.notmatch.fa
 
-For all the 1,262,986 16S rRNA sequences in Greengene_13_5 version, 1,063,001 sequences V6 region can be directly obtained by primer slice. For the rest 199,985 sequences, we did multi sequence alignment to a template E. coli SSU rRNA sequence (U00096) to extract the position with homogeneous from 967 to 1046 for V6.
+For all the 1,262,986 16S rRNA sequences in Greengene_13_5 version, 1,063,001 sequences V6 region can be directly obtained by primer slice. For the rest 199,985 sequences, we did multi sequence alignment to a template E. coli SSU rRNA sequence (U00096) to extract the position with homogeneous from 967 to 1046 for V6. Sequences shorter than 50 bps and with ambiguous nucleotides are excluded.
 
 
 We merged the two data sets and do a de-replication to reduce the size of the V6 reference database by clustering the sequences into operational taxonomy units (OTUs) at similarity of 97 using Usearchv8. For each OTUs at 97 similarity we used a local common ancestral to determine its taxonomy assignment.  
