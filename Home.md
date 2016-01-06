@@ -35,7 +35,7 @@ When meta-data.txt is prepared, then put all your fastq files into one directory
 
 `../ublastx_v1.1_stage_one  -i inputfqs -o testoutdir -m meta-data.txt`  
 
-This step will search reads against Structural ARG database and 16 greengene non-redundant 85 OTUs database to identify potential ARG reads and 16S reads. This step will generated searching results files for each fastq.  This step also obtain the microbial community structure information of samples by searching against hyper-variable region database, and then perform copy number correction using Copyrighter copy number database to finally estimate the cell number of samples.
+This step will search reads against Structural ARG database and 16 greengene non-redundant 85 OTUs database to identify potential ARG reads and 16S reads. This step will generate searching results files for each fastq.  This step also obtain the microbial community structure information of samples by searching against hyper-variable region database, and then perform copy number correction using Copyrighter copy number database (release date) to finally estimate the cell number of samples.
  
 Then using another scripts, we will generate the files for stage two of Ublastx.   
 ` perl merge_extracted_fa_update_metadate.pl  <Indir> <outdir> <meta_data_in> <meta_data_out> <extracted fasta>`  
