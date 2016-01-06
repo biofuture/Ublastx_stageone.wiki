@@ -1,4 +1,10 @@
-Welcome to the Ublastx_v1.1 wiki!
+New release of Ublastx Version 1.2
+
+**1. adding a method to obtain microbial community structure from the shotgun metagenomics data set.**  
+**2. adding copy number correction using Copyrighter database and normalize ARGs abundance by cell number.**  
+
+
+Welcome to the Ublastx_v1.2 wiki!
 
 To run Ublastx, users should download the stage one source code into local computer system and upload the generated files for stage two onto our Galaxy analysis platform. 
 
@@ -29,7 +35,7 @@ When meta-data.txt is prepared, then put all your fastq files into one directory
 
 `../ublastx_v1.1_stage_one  -i inputfqs -o testoutdir -m meta-data.txt`  
 
-This step will search reads against Structural ARG database and 16 greengene non-redundant 85 OTUs database to identify potential ARG reads and 16S reads. This step will generated searching results files for each fastq.  
+This step will search reads against Structural ARG database and 16 greengene non-redundant 85 OTUs database to identify potential ARG reads and 16S reads. This step will generated searching results files for each fastq.  This step also obtain the microbial community structure information of samples by searching against hyper-variable region database, and then perform copy number correction using Copyrighter copy number database to finally estimate the cell number of samples.
  
 Then using another scripts, we will generate the files for stage two of Ublastx.   
 ` perl merge_extracted_fa_update_metadate.pl  <Indir> <outdir> <meta_data_in> <meta_data_out> <extracted fasta>`  
@@ -40,9 +46,17 @@ Then using another scripts, we will generate the files for stage two of Ublastx.
 * \<meta_data_out\> is the meta-data file for stage two analysis
 * \<extracted fasta\> is the potential reads from all users metagenomics datasets
 
-The above script will merged all the extracted potential ARG reads into one fasta file and add two column size of each sample (# of reads) and 16S copies (# of reads) into meta-data file to generate the meta_data_out 
+The above script will merged all the extracted potential ARG reads into one fasta file and add three column size of each sample (# of reads) , 16S copies (# of reads) and cell number into meta-data file to generate the meta_data_online.txt
+ 
 The example runs like this, in directory example/ after running stage one pipeline  
 `perl ../merge_extracted_fa_update_metadate.pl  inputfqs testoutdir meta-data.txt meta-data-online.txt extracted.merge.fasta`  
+
+The meta-data-online.txt looks like this 
+
+SampleID | Name | Category | Librarysize | #ofreads | 16Scopies| Cellnumber
+---------|------|-----------|------------|----------|-------|-------- 
+ 1       | STAS | ST  |         300  |
+ 2       | SWHAS104 | SWH  |         300  |
 
 ###Stage two pipeline on Galaxy system and download results
 
