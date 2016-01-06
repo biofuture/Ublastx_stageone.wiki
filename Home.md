@@ -53,7 +53,7 @@ The example runs like this, in directory example/ after running stage one pipeli
 
 The meta-data-online.txt looks like this 
 
-SampleID | Name | Category | Librarysize | #ofreads | 16Scopies| Cellnumber
+SampleID | Name | Category | Librarysize | #ofreads | #of16Sreads| #ofCell
 ---------|------|-----------|------------|----------|-------|-------- 
  1       | STAS | ST  |         300  |
  2       | SWHAS104 | SWH  |         300  |
