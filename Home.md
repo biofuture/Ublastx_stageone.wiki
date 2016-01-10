@@ -6,7 +6,7 @@ New release of Ublastx Version 1.2
 
 Welcome to the Ublastx_v1.2 wiki!
 
-To run Ublastx, users should download the stage one source code into local computer system and upload the generated files for stage two onto our Galaxy analysis platform. 
+To run Ublastx, users should download the stage one source code into local computer system and upload the generated files for stage two onto our Galaxy analysis platform (http://smile.hku.hk/SARGs). 
 
 ##**What does Ublastx do:**   
 1. Fast environmental searching of antibiotic resistant gene in metagenomics data sets.   
@@ -76,4 +76,3 @@ After a while or so, you will notice that their are four files generated for you
 
 
  
-
