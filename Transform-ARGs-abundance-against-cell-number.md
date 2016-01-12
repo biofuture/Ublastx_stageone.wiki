@@ -9,7 +9,7 @@ To obtain the estimated cell number for the sequenced metagenomics data sets, th
 
 _We add all these functions into our ublastx_stage_one pipeline by a parameter -c, Ublastx do not perform copy number correction by default, users need to activate it by setting the option -c in ublastx_stage_one_ 
 
-### Constructing 16S rRNA gene hyper variable regions (HVRs)  database from Greengene database
+**Constructing 16S rRNA gene hyper variable regions (HVRs)  database from Greengene database**
  
 To construct the HVRs database, we substrate the HVRs from Greengene database (gg_13_5) to obtain the database by primer matching. The process contain two steps: 
 
