@@ -1,25 +1,17 @@
 
 ***
-To obtain the estimated cell number for the sequenced metagenomics data sets, the microbial community assemblage should be obtained first using 16S information and copy number correction should also performed for microbial in samples. We apply a method by direct aligning reads against 16S rRNA gene hyper variable regions database to capture all the reads belonging to the hyper variable region and then generate the microbial community with these hit information, finally perform copy number correction by Copyrighter database. Steps to fulfill this function:
+To obtain the estimated cell number for the sequenced metagenomics data sets, the microbial community assemblage should be obtained first using 16S information and copy number correction should also performed for microbial in samples. We apply a method by direct aligning reads against 16S rRNA gene hyper variable regions (HVRs) database to capture all the reads belonging to the hyper variable region and then generate the microbial community with these hit information, finally perform copy number correction by Copyrighter database. Steps to fulfill this function:
 
-1. Construct 16S hyper variable region database  
+1. Construct 16S rRNA gene hyper variable region database  
 2. Using usearch to capture all the potential reads alignment with 16S rRNA hyper variable gene database  
 3. Taxonomy assignment of these reads aligned to database and obtain the microbial community
-4. Copy number correction by Copyrighter data base and generate estimated cell number for shotgun metagenomics data sets  
+4. Copy number correction by [CopyRighter](https://github.com/fangly/AmpliCopyrighter) data base and generate estimated cell number for shotgun metagenomics data sets  
 
-We add the function into our Ublastx_stage_one pipeline by a parameter -c; Ublastx do not perform copy number correction by default, users need to activate it by setting the option -c in ublastx_stage_one
-
-## Determine microbial community by extracting 16S rRNA gene hyper variable regions from shotgun metagnomics sequencing
-
-
-
-1. Using bowtie2 to map pair-end reads with Greengene or SSU rRNA database, and then cut the reads that mapped to target hyper variable region, finally use the obtained sequences to pick OTUs with QIIME v1.8 [(1)](http://www.nature.com/articles/srep16498?trendmd-shared=0)
-2. Firstly using HMMer3 to search reads to 16S HHM profile to obtain all the 16S sequences, then using muscle v3.8 to do multi-sequence alignment of all the obtained 16S reads with a full length 16S template database, then from the aligned sequences we can cut the target hyper variable region out to do OTUs picking and taxonomy assignment with QIIME v1.8 [(2)](https://github.com/jiarong/SSUsearch) 
-
+**We add all these function into our Ublastx_stage_one pipeline by a parameter -c**; Ublastx do not perform copy number correction by default, users need to activate it by setting the option -c in ublastx_stage_one
 
 ### Constructing 16S rRNA gene hyper variable regions (HVRs)  database from Greengene database
- Using literature reported primer sets to extract all the HVRs from Greengene database. The primer set list as follows:
  
+To construct the HVRs database, we substrate the HVRs from Greengene database (gg_13_5) to obtain the database by primer matching. The process contain two steps: 
     perl  extract_HVRs.pl  v6.primer.txt gg_13_5.fasta gg_13_5.v6.output.fa  gg_13_5.v6.notmatch.fa
 
 For all the 1,262,986 16S rRNA sequences in Greengene_13_5 version, 1,063,001 sequences V6 region can be directly obtained by primer slice. For the rest 199,985 sequences, we did multi sequence alignment to a template E. coli SSU rRNA sequence (U00096) to extract the position with homogeneous from 967 to 1046 for V6. Sequences shorter than 50 bps and with ambiguous nucleotides are excluded.
@@ -39,6 +31,13 @@ Greengene 5_13 was used to extract all the HVRs to construct the databases.
 
 
 Database can be download form V2; V3; V4; V5; V6; V7; V8; V34; V56; V78
+
+## Determine microbial community by extracting 16S rRNA gene hyper variable regions from shotgun metagnomics sequencing
+
+
+
+1. Using bowtie2 to map pair-end reads with Greengene or SSU rRNA database, and then cut the reads that mapped to target hyper variable region, finally use the obtained sequences to pick OTUs with QIIME v1.8 [(1)](http://www.nature.com/articles/srep16498?trendmd-shared=0)
+2. Firstly using HMMer3 to search reads to 16S HHM profile to obtain all the 16S sequences, then using muscle v3.8 to do multi-sequence alignment of all the obtained 16S reads with a full length 16S template database, then from the aligned sequences we can cut the target hyper variable region out to do OTUs picking and taxonomy assignment with QIIME v1.8 [(2)](https://github.com/jiarong/SSUsearch) 
 
 ### Directly align metagenomics reads against HVRs database to extracted all reads belonging to the selected hyper variable regions.
 
