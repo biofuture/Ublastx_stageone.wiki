@@ -1,6 +1,6 @@
 
 
-To obtain the estimated cell number for the sequenced metagenomics data sets, the microbial community assemblage should be obtained first using 16S information and copy number correction should also performed for microbial in samples. We apply a method by direct aligning reads against 16S rRNA gene hyper variable regions (HVRs) database to capture all the reads belonging to the hyper variable region and then generate the microbial community with these hit information, finally perform copy number correction by Copyrighter database. Steps to fulfill this function:
+To obtain the estimated cell number for the sequenced metagenomics data sets, the microbial community assemblage should be gained using 16S information and copy number correction should also be performed for microbes in samples. We apply a method by direct aligning reads against 16S rRNA gene hyper variable regions (HVRs) database to capture all the reads belonging to the hyper variable region and then generate the microbial community assemblages with these 16S HVRs, finally we perform copy number correction by Copyrighter database. Steps to fulfill this function:
 
 1. Construct 16S rRNA gene hyper variable region database  
 2. Using [usearch](http://www.drive5.com/usearch/) to capture all the potential reads alignment with 16S rRNA hyper variable gene database  
