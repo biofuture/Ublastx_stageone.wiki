@@ -6,7 +6,7 @@ New release of Ublastx Version 1.2
 
 Welcome to the Ublastx_v1.2 wiki!
 
-To run Ublastx, users should download the stage one source code into local computer system and upload the generated files for stage two onto our Galaxy analysis platform (http://smile.hku.hk/SARGs). 
+To run Ublastx, users should download the stage one source code into local computer system (Unix/Linux) and upload the generated files for stage two onto our Galaxy analysis platform (http://smile.hku.hk/SARGs). 
 
 ##**What does Ublastx do:**   
 1. Fast environmental searching of antibiotic resistant gene in metagenomics data sets.   
@@ -42,7 +42,7 @@ When meta-data.txt is prepared, then put all your fastq files into one directory
         -n number of threads used for usearch, default 1
         -f the format of processed files, default fq
         -z whether the fq files were .gz format, if -z, then firstly gzip -d, default(none) 
-        **-c This option fulfill copy number correction by Copywriter database to transfrom 16S information into cell number [ direct searching hyper variable region database by usearch]**
+        -c This option fulfill copy number correction by Copywriter database to transfrom 16S information into cell number [ direct searching hyper variable region database by usearch]
         -h print this help information 
 
 This step will search reads against Structural ARG database and 16 greengene non-redundant 85 OTUs database to identify potential ARG reads and 16S reads. This step will generate searching results files for each fastq.  This step also obtain the microbial community structure information of samples by searching against hyper-variable region database, and then perform copy number correction using Copyrighter copy number database (release date) to finally estimate the cell number of samples **by setting the option -c**.
@@ -63,11 +63,11 @@ The results are in testoutdir/, it looks like this:
     STAS.extract_1.fa                  ublastx_bash_Tue-Jan-12-11:21:03-2016.sh
     STAS.extract_2.fa
 
-The **extracted.fa** and **meta_data_online.txt** are two files needed for ublastx_stage_two analysis.
+The **extracted.fa** and **meta_data_online.txt** are two files needed for ublastx_stage_two analysis. The STAS.16s_hvr_community.txt is the microbial community of sample STAS and STAS.16s_hvr_community.adjust.txt is the community assemblages after copy number correction.
 
 The meta-data-online.txt looks like this 
 
-SampleID | Name | Category | Librarysize | #ofreads | #of16Sreads| #ofCell
+SampleID | Name | Category | Librarysize | #ofreads | #of16Sreads| **#ofCell**
 ---------|------|-----------|------------|----------|-------|-------- 
  1       | STAS | ST  |         300  |200000 | 156  |   5.90
  2       | SWHAS104 | SWH  |         300  |200000 | 179 |    5.31
@@ -77,8 +77,8 @@ SampleID | Name | Category | Librarysize | #ofreads | #of16Sreads| #ofCell
 Go to http://smile.hku.hk/SARGs and using the module ARG_Annotation.  
 
 1. Using **Load data** module to upload the extracted fasta file and meta_data_out file generated in stage one into Galaxy  
-2. Click ARG_Annotation and select your uploaded files  
-3. For \"Column in Metadata:\" chose the column you want to classify your samples (in examples: 3) 
+2. Click **ARG_OAP** and **Ublast_stagetwo**, select your uploaded files  
+3. For \"Column in Metadata:\" chose the column you want to classify your samples (default: 3)
 
 Click submit and you can find four output files for your information
 
