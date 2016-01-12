@@ -11,10 +11,9 @@ Welcome to the Ublastx_v1.2 wiki!
 To run Ublastx, users should download the stage one source code into local computer system (Unix/Linux) and upload the generated files for stage two onto our Galaxy analysis platform (http://smile.hku.hk/SARGs). 
 
 ##**What does Ublastx do:**   
-1. Fast environmental searching of antibiotic resistant gene in metagenomics data sets.   
-2. Generate mother table of type and sub-type level ARGs of users samples and a merged sub-type level mother table    
+1. Fast environmental searching of antibiotic resistant gene in multiple metagenomics data sets; the ARGs abundance can be normalized to cell number (updated by version 1.2)
+2. Generate mother table of type and sub-type level ARGs of users' samples and a merged sub-type level mother table    
 3. Generate a PcoA of users samples with other typical environment samples such as human gut, ocean and sediment to show the relationship of user concerned samples with already sequenced environment.
-
 ###clone source code into local computer
     git clone  https://github.com/biofuture/Ublastx_stageone.git
 ###Prepare the meta-data file of your samples
