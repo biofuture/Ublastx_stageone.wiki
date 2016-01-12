@@ -96,11 +96,11 @@ Finally, we obtained the Greengene 16S rRNA gene reference V6 database: [RefHVR.
 
     usearch -ublast fq -db  RefHVR.V6.udb  -evalue 1e-5 -accel 0.5 -blast6out us16s2v6 -threads 4 -strand both  -maxaccepts 1 -query_cov 0.5 -target_cov 0.6
 
-**Directly align metagenomics reads against HVRs database to extracted all reads belonging to the selected hyper variable regions**
+**Extracted all reads belonging to the selected hyper variable regions**
     
     perl filter_16shvr.pl -a us16s1v6 -b us16s2v6 -c fa1 -d fa2 -o hyper_v6.match.out
 
-**Obtain the microbial community **
+**Obtain the microbial community**
     
     perl obtain_community.pl hyper_v6.match.out  RefHVR.V6_taxonomy.txt community.out
 
