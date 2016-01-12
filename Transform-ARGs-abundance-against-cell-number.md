@@ -1,22 +1,20 @@
 
 ***
-
-
-## Determine microbial community by extracting 16S rRNA gene hyper variable regions from shotgun metagnomics sequencing
-
-We apply a method by direct aligning reads against 16S rRNA gene hyper variable regions database to capture all the reads belonging to the hyper variable region, and then generate the microbial community with these hit information. Steps to fulfill this function:
+To obtain the estimated cell number for the sequenced metagenomics data sets, the microbial community assemblage should be obtained first using 16S information and copy number correction should also performed for microbial in samples. We apply a method by direct aligning reads against 16S rRNA gene hyper variable regions database to capture all the reads belonging to the hyper variable region and then generate the microbial community with these hit information, finally perform copy number correction by Copyrighter database. Steps to fulfill this function:
 
 1. Construct 16S hyper variable region database  
 2. Using usearch to capture all the potential reads alignment with 16S rRNA hyper variable gene database  
 3. Taxonomy assignment of these reads aligned to database and obtain the microbial community
 4. Copy number correction by Copyrighter data base and generate estimated cell number for shotgun metagenomics data sets  
 
-We add the function into our Ublastx_stage_one pipeline by a parameter -c; Ublastx do not perform copy number correction, users need to activate it by setting the option -c
+We add the function into our Ublastx_stage_one pipeline by a parameter -c; Ublastx do not perform copy number correction by default, users need to activate it by setting the option -c in ublastx_stage_one
+
+## Determine microbial community by extracting 16S rRNA gene hyper variable regions from shotgun metagnomics sequencing
+
+
 
 1. Using bowtie2 to map pair-end reads with Greengene or SSU rRNA database, and then cut the reads that mapped to target hyper variable region, finally use the obtained sequences to pick OTUs with QIIME v1.8 [(1)](http://www.nature.com/articles/srep16498?trendmd-shared=0)
 2. Firstly using HMMer3 to search reads to 16S HHM profile to obtain all the 16S sequences, then using muscle v3.8 to do multi-sequence alignment of all the obtained 16S reads with a full length 16S template database, then from the aligned sequences we can cut the target hyper variable region out to do OTUs picking and taxonomy assignment with QIIME v1.8 [(2)](https://github.com/jiarong/SSUsearch) 
-
-Currently we use the first method to obtain the microbial community. 
 
 
 ### Constructing 16S rRNA gene hyper variable regions (HVRs)  database from Greengene database
