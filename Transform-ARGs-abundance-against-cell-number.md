@@ -17,15 +17,48 @@ To construct the HVRs database, we substrate the HVRs from Greengene database (g
 2. For those sequences in Greengene database non-exact matched primers , using fuzznucv1.22 to perform pattern searching of primers against sequences by allowing 1 mismatch in primers.
 3. Unique the obtained HVRs to get the HVRs database and applying the lowest common ancestral (LCA) algorithm to assign each unique HVRs sequences 
 
-_Currently we only support 16S rRNA V6 hyper variable database because now most sequenced metagenomis data sets are 100 pair-end illumina sequencing and the library size always around 300 bps. The two paired reads cannot be merged to make the sequences longer, so the most appropriate region is V6. However, **our pipeline can also support other hyper variable regions or even multi hyper variable regions according to users's sequencing strategies**. For example: for library size of 450 bps and 300 bps Illumina Miseq pair-end sequencing strategy, the length of the merged sequences could be averagely 450 bps, so for this data set, other longer hyper variable regions like (V3, V4, V8, V34) can be extracted to estimate the microbial community structure. The HVRs database used here is determined by the length of the shotgun reads of metagenomics sequencing._   
+_The chosen of which hyper variable region is relay on the sequencing strategies users apply. For example, for a library size of 300 bps and 100 bps pair-end sequencing strategy, pair-end reads cannot be merged to make the reads longer. Only hyper variable region with equivalent length of 100 bps are appropriate to extract from this data set. Currently we only support 16S rRNA V6 hyper variable database because now most sequenced metagenomis data sets are 100 pair-end illumina sequencing and the library size always around 300 bps. The two paired reads cannot be merged to make the sequences longer, so the most appropriate region is V6. However, **our pipeline can also support other hyper variable regions or even multi hyper variable regions according to users's sequencing strategies**. For library size of 450 bps and 300 bps Illumina Miseq pair-end sequencing strategy, the length of the merged sequences could be averagely 450 bps, so for this data set, other longer hyper variable regions like (V3, V4, V8, V34) can be extracted to estimate the microbial community structure. ._   
 
 The finally obtained 16S RefHVR.V6 cover 97.5% sequences of gg_13_5, i.e. 1,230,962 out of 1,262,986. After unique all the V6 sequences we obtained 143,079 unique 16S V6 HVRs. 
-The HVRs V6 database can be download: [RefHVR.V6](https://github.com/biofuture/Ublastx_stageone/blob/master/DB/RefHVR.V6.fa) and [RefHVR.V6.taxonomy](https://github.com/biofuture/Ublastx_stageone/blob/master/DB/RefHVR.V6.taxonomy.txt)
+The HVRs V6 database can be download: [RefHVR.V6](https://github.com/biofuture/Ublastx_stageone/blob/master/DB/RefHVR.V6.fa) and [RefHVR.V6.taxonomy](https://github.com/biofuture/Ublastx_stageone/blob/master/DB/RefHVR.V6.taxonomy.txt). We will support other hyper variable regions in the future.
 
-Detail steps to construct the hyper variable database:
+**Detail steps to construct the hyper variable database:**
 
-1. Divided Greengene database into Bacteria and Archaea domain and perform exact matching by primer sets 
+_1. Divided Greengene database into Bacteria and Archaea domain and perform exact matching by primer sets_
+ 
+    perl -e 'open(I, "gg_13_5_taxonomy"); while(<I>){chomp; @m = split(/\t/, $_);  if($m[1] =~ m/^k__Bacteria/){ $hash{$m[0]} = "B"; }elsif( $m[1] =~ m/^k__Archaea/){ $hash{$m[0]} = "A";}else{ die "$m[1]\n";}  }   open(II, "gg_13_5.fasta"); open(BAC, ">gg_13_5_bacteria.fa"); open(ARC, ">gg_13_5_archaea.fa"); while($n=<II>){$s=<II>; chomp($n); $n =~ s/^>//; if(exists $hash{$n}){ if($hash{$n} eq "B"){ print BAC ">$n\n$s"; }elsif($hash{$n} eq "A"){ print ARC ">$n\n$s"; }   }else{die "$n\n";}  }   '
+    grep ">" gg_13_5_bacteria.fa -c
+    #1242330   98.36 % of total
+    grep ">" gg_13_5_archaea.fa -c
+    #20656     1.164% of total    
+_2. Extract exact match of forward and reverse primers for Bacteria and Archaea_  
+    
+    #for bacteria
+    perl extract_HVRs.pl bacteria_v6.primer.txt gg_13_5_bacteria.fa gg_13_5_bacteria_primermatch_v6.fa     gg_13_5_bacteria_primernotmatch_v6.fa
+    grep ">" gg_13_5_bacteria_primermatch_v6.fa -c
+    #1063772
+    grep ">" gg_13_5_bacteria_primernotmatch_v6.fa -c
+    #178558
 
+    #for archaea
+    perl extract_HVRs.pl archea_v6.primer.txt gg_13_5_archaea.fa gg_13_5_archaea_primermatch_v6.fa   gg_13_5_archaea_primernotmatch.fa
+    grep ">" gg_13_5_archaea_primermatch_v6.fa -c
+    #9959
+    grep ">" gg_13_5_archaea_primernotmatch.fa -c
+    #10697
+
+primer sets used to extract hyper variable v6; for Bacteria 4 forward primer and 1 reverse primer; for Archaea 1 forward and 1 reverse primer. The primer sets are referred to [VAMPS Amplification Primers](https://vamps.mbl.edu/resources/primers.php)
+
+Bacteria:   967(F) 1046(R)  
+Forward CTAACCGANGAACCTYACC  
+Forward CNACGCGAAGAACCTTANC  
+Forward CAACGCGMARAACCTTACC  
+Forward ATACGCGARGAACCTTACC  
+Reverse CGACRRCCATGCANCACCT 
+
+Archaea:    958(F) 1048(R)  
+Forward AATTGGANTCAACGCCGG  
+Reverse CGRCRGCCATGYACCWC 
 
     perl  extract_HVRs.pl  v6.primer.txt gg_13_5.fasta gg_13_5.v6.output.fa  gg_13_5.v6.notmatch.fa
 
