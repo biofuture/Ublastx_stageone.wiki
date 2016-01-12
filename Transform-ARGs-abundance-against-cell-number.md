@@ -1,5 +1,5 @@
 
-***
+
 To obtain the estimated cell number for the sequenced metagenomics data sets, the microbial community assemblage should be obtained first using 16S information and copy number correction should also performed for microbial in samples. We apply a method by direct aligning reads against 16S rRNA gene hyper variable regions (HVRs) database to capture all the reads belonging to the hyper variable region and then generate the microbial community with these hit information, finally perform copy number correction by Copyrighter database. Steps to fulfill this function:
 
 1. Construct 16S rRNA gene hyper variable region database  
@@ -15,8 +15,11 @@ To construct the HVRs database, we substrate the HVRs from Greengene database (g
 
 1. Find the HVRs by exact matching of primer sets; forward and reverse primers are both exactly match.
 2. For those sequences in Greengene database non-exact matched primers , using fuzznucv1.22 to perform pattern searching of primers against sequences by allowing 1 mismatch in primers.
+3. Unique the obtained HVRs to get the HVRs database and applying the lowest common ancestral (LCA) algorithm to assign each unique HVRs sequences 
 
-**Currently we only support 16S rRNA V6 hyper variable database because now most sequenced metagenomis data sets are 100 pair-end illumina sequencing and the library size always around 300 bps. The two paired reads cannot be merged to make the sequences longer, so the most appropriate region is V6. However, our pipeline can also support other hyper variable regions or even multi hyper variable regions according to users's sequencing strategies. For example: for library size of 450 bps and 300 bps Illumina Miseq pair-end sequencing strategy, the length of the merged sequences could be averagely 450 bps, so for this data set, other longer hyper variable regions like (V3, V4, V8, V34) can be extracted to estimate the microbial community structure. The HVRs database used here is determined by the length of the shotgun reads of metagenomics sequencing.**
+_Currently we only support 16S rRNA V6 hyper variable database because now most sequenced metagenomis data sets are 100 pair-end illumina sequencing and the library size always around 300 bps. The two paired reads cannot be merged to make the sequences longer, so the most appropriate region is V6. However, **our pipeline can also support other hyper variable regions or even multi hyper variable regions according to users's sequencing strategies**. For example: for library size of 450 bps and 300 bps Illumina Miseq pair-end sequencing strategy, the length of the merged sequences could be averagely 450 bps, so for this data set, other longer hyper variable regions like (V3, V4, V8, V34) can be extracted to estimate the microbial community structure. The HVRs database used here is determined by the length of the shotgun reads of metagenomics sequencing._   
+
+The [RefHVR.V6](https://github.com/biofuture/Ublastx_stageone/blob/master/DB/RefHVR.V6.fa) and [RefHVR.V6.taxonomy](https://github.com/biofuture/Ublastx_stageone/blob/master/DB/RefHVR.V6.taxonomy.txt)
 
 
     perl  extract_HVRs.pl  v6.primer.txt gg_13_5.fasta gg_13_5.v6.output.fa  gg_13_5.v6.notmatch.fa
