@@ -14,7 +14,7 @@ _We add all these functions into our ublastx_stage_one pipeline by a parameter -
 To construct the HVRs database, we substrate the HVRs from Greengene database (gg_13_5) to obtain the database by primer matching. The process contain two steps: 
 
 1. Find the HVRs by exact matching of primer sets; forward and reverse primers are both exactly match.
-2. For those sequences in Greengene database non-exact matched primers , using fuzznucv1.22 to perform pattern searching of primers against sequences by allowing 1 mismatch in primers.
+2. For those sequences in Greengene database non-exact matched primers , using [fuzznuc] (http://emboss.sourceforge.net/apps/cvs/emboss/apps/fuzznuc.html) in EMBOSS6.6.0.0 to perform pattern searching of primers against sequences by allowing 1 mismatch in primers.
 3. Unique the obtained HVRs to get the HVRs database and applying the lowest common ancestral (LCA) algorithm to assign each unique HVRs sequences 
 
 _The chosen of which hyper variable region is relay on the sequencing strategies users apply. For example, for a library size of 300 bps and 100 bps pair-end sequencing strategy, pair-end reads cannot be merged to make the reads longer. Only hyper variable region with equivalent length of 100 bps are appropriate to extract from this data set. Currently we only support 16S rRNA V6 hyper variable database because now most sequenced metagenomis data sets are 100 pair-end illumina sequencing and the library size always around 300 bps. The two paired reads cannot be merged to make the sequences longer, so the most appropriate region is V6. However, **our pipeline can also support other hyper variable regions or even multi hyper variable regions according to users's sequencing strategies**. For library size of 450 bps and 300 bps Illumina Miseq pair-end sequencing strategy, the length of the merged sequences could be averagely 450 bps, so for this data set, other longer hyper variable regions like (V3, V4, V8, V34) can be extracted to estimate the microbial community structure. ._   
@@ -60,18 +60,38 @@ Archaea:    958(F) 1048(R)
 Forward AATTGGANTCAACGCCGG  
 Reverse CGRCRGCCATGYACCWC 
 
-    perl  extract_HVRs.pl  v6.primer.txt gg_13_5.fasta gg_13_5.v6.output.fa  gg_13_5.v6.notmatch.fa
+_3. For non-matched sequences we use fuzznuc to align primer to sequences by allowing maximum mismatch of 1 bases_
+ 
+    #3.1 for archaea forward
+    fuzznuc -sequence gg_13_5_archaea_primernotmatch.fa -pattern  AATTGGANTCAACGCCGG -pmismatch 1 -outfile archea_v6_fuzznum_1mismatch_forward.out
+    #for archaea reverse
+    fuzznuc -sequence gg_13_5_archaea_primernotmatch.fa -pattern "CG[GA]C[GA]GCCATG[TC]ACC[AT]C" -pmismatch 1 -outfile archea_v6_fuzznum_1mismatch_reverse.out -complement 1
+    #for bacteria forward
+    fuzznuc -sequence gg_13_5_bacteria_primernotmatch_v6.fa -pattern "CTAACCGANGAACCT[TC]ACC" -pmismatch 1 -outfile gg_13_5_bacteria_primernotmatch_v6_forward_CTAACCGANGAACCTYACC.out 
+    fuzznuc -sequence gg_13_5_bacteria_primernotmatch_v6.fa -pattern "CNACGCGAAGAACCTTANC" -pmismatch 1 -outfile gg_13_5_bacteria_primernotmatch_v6_forward_CNACGCGAAGAACCTTANC.out 
+    fuzznuc -sequence gg_13_5_bacteria_primernotmatch_v6.fa -pattern "CAACGCG[AC]A[GA]AACCTTACC" -pmismatch 1 -outfile gg_13_5_bacteria_primernotmatch_v6_forward_CAACGCGMARAACCTTACC.out 
+    fuzznuc -sequence gg_13_5_bacteria_primernotmatch_v6.fa -pattern "ATACGCGA[GA]GAACCTTACC" -pmismatch 1 -outfile gg_13_5_bacteria_primernotmatch_v6_forward_ATACGCGARGAACCTTACC.out 
+    #for bacteria reverse
+    fuzznuc -sequence gg_13_5_bacteria_primernotmatch_v6.fa -pattern "CGAC[GA][GA]CCATGCANCACCT" -pmismatch 1 -outfile gg_13_5_bacteria_primernotmatch_v6_reverse_CGACRRCCATGCANCACCT.out -complement 1
 
-For all the 1,262,986 16S rRNA sequences in Greengene_13_5 version, 1,063,001 sequences V6 region can be directly obtained by primer slice. For the rest 199,985 sequences, we did multi sequence alignment to a template E. coli SSU rRNA sequence (U00096) to extract the position with homogeneous from 967 to 1046 for V6. Sequences shorter than 50 bps and with ambiguous nucleotides are excluded.
+_4.Parse the fuzznuc results and extract those sequences fitting the 1 mismatch criteria_       
+
+    perl union_fuzznuc_v6_forward.pl  gg_13_5_bacteria_primernotmatch_v6_forward.list gg_13_5_bacteria_primernotmatch_v6_reverse.list gg_13_5_bacteria_primernotmatch_v6_forward.locs gg_13_5_bacteria_primernotmatch_v6_reverse.locs gg_13_5_bacteria_archaea_notmatch_v6.fa gg_13_5_bacteria_primernotmatch_v6_finally_nomatch.fa gg_13_5_bacteria_primernotmatch_v6_1maxmum_mismatch.fa
+
+_5. generate the final retrived V6 sequences from gg_13_5_        
+
+    cat gg_13_5_archaea_primermatch_v6.fa gg_13_5_bacteria_primernotmatch_v6_1maxmum_mismatch.fa gg_13_5_bacteria_primermatch_v6.fa > gg_13_5_bacteria_archaea_retrived_v6.fa
+
+_6. Unique the obtained V6 fasta_  
+
+    mothur "#unique.seqs(fasta=gg_13_5_bacteria_archaea_retrived_v6_removeN_wronglength.fa)"
+
+_7. Generate hyper variable regions taxonomy information based on local common ancestor (LCA) algorithm_   
+
+    perl unique_tax.pl gg_13_5_taxonomy gg_13_5_bacteria_archaea_retrived_v6_removeN_wronglength.names gg_13_5_bacteria_archaea_retrived_v6_removeN_wronglength.taxonomy.txt
 
 
-We merged the two data sets and do a de-replication to reduce the size of the V6 reference database by clustering the sequences into operational taxonomy units (OTUs) at similarity of 97 using Usearchv8. For each OTUs at 97 similarity we used a local common ancestral to determine its taxonomy assignment.  
 
-Finally, the database of Greengene V6 hyper variable regions can be downloaded here. V6.fa V6.taxonomy.txt
-
-
-
-De-replicate of each hyper variable regions and generate hyper variable regions taxonomy information based on local common ancestor (LCA) algorithm
 
      
 
