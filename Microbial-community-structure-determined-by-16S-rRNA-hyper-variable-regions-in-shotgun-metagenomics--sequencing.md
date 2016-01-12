@@ -4,12 +4,13 @@
 
 ## Determine microbial community by extracting 16S rRNA gene hyper variable regions from shotgun metagnomics sequencing
 
-We used three strategies to obtain the microbial community information from shotgun metagenomcis data set, users can select any of them, the pipeline select the first one by default:
+We apply method by direct aligning reads against 16S rRNA gene hyper variable regions database to capture all the reads belonging to the hyper variable region, and then generate the microbial community with these hit information.
 
 
-1. Directly alignment of reads to 16S hyper variable regions data base to capture all the reads belong to the hyper variable region, and then using this information to generate the microbial community information 
-2. Using bowtie2 to map pair-end reads with Greengene or SSU rRNA database, and then cut the reads that mapped to target hyper variable region, finally use the obtained sequences to pick OTUs with QIIME v1.8 [(1)](http://www.nature.com/articles/srep16498?trendmd-shared=0)
-3. Firstly using HMMer3 to search reads to 16S HHM profile to obtain all the 16S sequences, then using muscle v3.8 to do multi-sequence alignment of all the obtained 16S reads with a full length 16S template database, then from the aligned sequences we can cut the target hyper variable region out to do OTUs picking and taxonomy assignment with QIIME v1.8 [(2)](https://github.com/jiarong/SSUsearch) 
+
+
+1. Using bowtie2 to map pair-end reads with Greengene or SSU rRNA database, and then cut the reads that mapped to target hyper variable region, finally use the obtained sequences to pick OTUs with QIIME v1.8 [(1)](http://www.nature.com/articles/srep16498?trendmd-shared=0)
+2. Firstly using HMMer3 to search reads to 16S HHM profile to obtain all the 16S sequences, then using muscle v3.8 to do multi-sequence alignment of all the obtained 16S reads with a full length 16S template database, then from the aligned sequences we can cut the target hyper variable region out to do OTUs picking and taxonomy assignment with QIIME v1.8 [(2)](https://github.com/jiarong/SSUsearch) 
 
 Currently we use the first method to obtain the microbial community. 
 
@@ -32,7 +33,7 @@ De-replicate of each hyper variable regions and generate hyper variable regions 
 
      
 
- Greengene 5_13 was used to extract all the HVRs to construct the databases. 
+Greengene 5_13 was used to extract all the HVRs to construct the databases. 
 
 
 Database can be download form V2; V3; V4; V5; V6; V7; V8; V34; V56; V78
