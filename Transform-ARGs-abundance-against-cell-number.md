@@ -106,7 +106,7 @@ Finally, we obtained the Greengene 16S rRNA gene reference V6 database: [RefHVR.
 
 **Copy number correction**
 
-  After obtain the microbial community structure information, the Copywriter Greengene database of Copy number of each lineage was used to correct the community information according to copy numbers information. 
+  After obtaining the microbial community structure information, the Copywriter Greengene database of Copy number of each lineage was used to correct the community information according to copy numbers information. 
 
     perl copy_correction.pl  community.out Copyrighter_db_gg.txt corrected.community.out
 
