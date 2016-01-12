@@ -19,7 +19,12 @@ To construct the HVRs database, we substrate the HVRs from Greengene database (g
 
 _Currently we only support 16S rRNA V6 hyper variable database because now most sequenced metagenomis data sets are 100 pair-end illumina sequencing and the library size always around 300 bps. The two paired reads cannot be merged to make the sequences longer, so the most appropriate region is V6. However, **our pipeline can also support other hyper variable regions or even multi hyper variable regions according to users's sequencing strategies**. For example: for library size of 450 bps and 300 bps Illumina Miseq pair-end sequencing strategy, the length of the merged sequences could be averagely 450 bps, so for this data set, other longer hyper variable regions like (V3, V4, V8, V34) can be extracted to estimate the microbial community structure. The HVRs database used here is determined by the length of the shotgun reads of metagenomics sequencing._   
 
-The [RefHVR.V6](https://github.com/biofuture/Ublastx_stageone/blob/master/DB/RefHVR.V6.fa) and [RefHVR.V6.taxonomy](https://github.com/biofuture/Ublastx_stageone/blob/master/DB/RefHVR.V6.taxonomy.txt)
+The finally obtained 16S RefHVR.V6 cover 97.5% sequences of gg_13_5, i.e. 1,230,962 out of 1,262,986. After unique all the V6 sequences we obtained 143,079 unique 16S V6 HVRs. 
+The HVRs V6 database can be download: [RefHVR.V6](https://github.com/biofuture/Ublastx_stageone/blob/master/DB/RefHVR.V6.fa) and [RefHVR.V6.taxonomy](https://github.com/biofuture/Ublastx_stageone/blob/master/DB/RefHVR.V6.taxonomy.txt)
+
+Detail steps to construct the hyper variable database:
+
+1. Divided Greengene database into Bacteria and Archaea domain and perform exact matching by primer sets 
 
 
     perl  extract_HVRs.pl  v6.primer.txt gg_13_5.fasta gg_13_5.v6.output.fa  gg_13_5.v6.notmatch.fa
