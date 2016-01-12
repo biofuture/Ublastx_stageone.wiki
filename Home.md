@@ -3,6 +3,8 @@ New release of Ublastx Version 1.2
 **1. adding a method to obtain microbial community structure from the shotgun metagenomics data set.**  
 **2. adding copy number correction using Copyrighter database and normalize ARGs abundance by cell number.**  
 
+Detail introduction of copy number correction can be referred to [Transform ARGs abundance against cell number](https://github.com/biofuture/Ublastx_stageone/wiki/Transform-ARGs-abundance-against-cell-number)
+
 
 Welcome to the Ublastx_v1.2 wiki!
 
