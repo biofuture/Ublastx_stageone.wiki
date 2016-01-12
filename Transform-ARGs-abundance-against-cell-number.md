@@ -22,7 +22,7 @@ _The chosen of which hyper variable region is relay on the sequencing strategies
 The finally obtained 16S RefHVR.V6 cover 97.5% sequences of gg_13_5, i.e. 1,230,962 out of 1,262,986. After unique all the V6 sequences we obtained 143,079 unique 16S V6 HVRs. 
 The HVRs V6 database can be download: [RefHVR.V6](https://github.com/biofuture/Ublastx_stageone/blob/master/DB/RefHVR.V6.fa) and [RefHVR.V6.taxonomy](https://github.com/biofuture/Ublastx_stageone/blob/master/DB/RefHVR.V6.taxonomy.txt). We will support other hyper variable regions in the future.
 
-**Detail steps to construct the hyper variable database:**
+**Detail steps to construct the hyper variable database: The source files and programs for the analysis can be download from HyperV**
 
 _1. Divided Greengene database into Bacteria and Archaea domain and perform exact matching by primer sets_
  
@@ -78,7 +78,7 @@ _4.Parse the fuzznuc results and extract those sequences fitting the 1 mismatch 
 
     perl union_fuzznuc_v6_forward.pl  gg_13_5_bacteria_primernotmatch_v6_forward.list gg_13_5_bacteria_primernotmatch_v6_reverse.list gg_13_5_bacteria_primernotmatch_v6_forward.locs gg_13_5_bacteria_primernotmatch_v6_reverse.locs gg_13_5_bacteria_archaea_notmatch_v6.fa gg_13_5_bacteria_primernotmatch_v6_finally_nomatch.fa gg_13_5_bacteria_primernotmatch_v6_1maxmum_mismatch.fa
 
-_5. generate the final retrived V6 sequences from gg_13_5_        
+_5. Generate the final retrived V6 sequences from gg_13_5_        
 
     cat gg_13_5_archaea_primermatch_v6.fa gg_13_5_bacteria_primernotmatch_v6_1maxmum_mismatch.fa gg_13_5_bacteria_primermatch_v6.fa > gg_13_5_bacteria_archaea_retrived_v6.fa
 
@@ -90,25 +90,30 @@ _7. Generate hyper variable regions taxonomy information based on local common a
 
     perl unique_tax.pl gg_13_5_taxonomy gg_13_5_bacteria_archaea_retrived_v6_removeN_wronglength.names gg_13_5_bacteria_archaea_retrived_v6_removeN_wronglength.taxonomy.txt
 
+Finally, we obtained the Greengene 16S rRNA gene reference V6 database: [RefHVR.V6](https://github.com/biofuture/Ublastx_stageone/blob/master/DB/RefHVR.V6.fa) and [RefHVR.V6.taxonomy](https://github.com/biofuture/Ublastx_stageone/blob/master/DB/RefHVR.V6.taxonomy.txt).
 
 
+### Determine microbial community by extracting 16S rRNA gene hyper variable regions from shotgun metagnomics sequencing
 
-     
+   usearch -ublast fq -db  RefHVR.V6.udb  -evalue 1e-5 -accel 0.5 -blast6out us16s2v6 -threads 4 -strand both  -maxaccepts 1 -query_cov 0.5 -target_cov 0.6
 
-Greengene 5_13 was used to extract all the HVRs to construct the databases. 
+### Directly align metagenomics reads against HVRs database to extracted all reads belonging to the selected hyper variable regions
+    perl filter_16shvr.pl -a us16s1v6 -b us16s2v6 -c fa1 -d fa2 -o hyper_v6.match.out
 
+### Obtain the microbial community 
+    perl obtain_community.pl hyper_v6.match.out  $REFHVR6_taxonomy community.out
 
-Database can be download form V2; V3; V4; V5; V6; V7; V8; V34; V56; V78
+### Copy number correction
 
-## Determine microbial community by extracting 16S rRNA gene hyper variable regions from shotgun metagnomics sequencing
+  After obtain the microbial community structure information, the Copywriter Greengene database of Copy number of each lineage was used to correct the community information according to copy numbers information. 
 
+    perl copy_correction.pl  community.out Copyrighter_db_gg.txt corrected.community.out
 
+These functions are all incorporated into the Ublastx_Stage_one pipeline as parameters 
 
+***
 1. Using bowtie2 to map pair-end reads with Greengene or SSU rRNA database, and then cut the reads that mapped to target hyper variable region, finally use the obtained sequences to pick OTUs with QIIME v1.8 [(1)](http://www.nature.com/articles/srep16498?trendmd-shared=0)
 2. Firstly using HMMer3 to search reads to 16S HHM profile to obtain all the 16S sequences, then using muscle v3.8 to do multi-sequence alignment of all the obtained 16S reads with a full length 16S template database, then from the aligned sequences we can cut the target hyper variable region out to do OTUs picking and taxonomy assignment with QIIME v1.8 [(2)](https://github.com/jiarong/SSUsearch) 
-
-### Directly align metagenomics reads against HVRs database to extracted all reads belonging to the selected hyper variable regions.
-
 **Notice:**  
 **To accelerate the speed of the whole process and considering the main purpose of this task is to count the cell numbers, we apply a direct searching strategy to determine the microbial community by one hyper variable region. The chosen of which hyper variable region is relay on the sequencing strategies users apply. For example, for a library size of 300 bps and 100 bps pair-end sequencing strategy, pair-end reads cannot be merged to make the reads longer. Only hyper variable region with equivalent length of 100 bps are appropriate to extract from this data set. However, for library size of 450 bps and 300 bps Illumina Miseq pair-end sequencing strategy, the length of the merged sequences could be averagely 400 bps, so for this data set, other longer hyper variable regions like (V3, V4, V8) can be extracted to estimate the microbial community structure.** 
 
@@ -116,15 +121,9 @@ Noticeably, the [SSUsearch](https://github.com/jiarong/SSUsearch) applied a mult
 
   
 
-In order to obtain the cell numbers (a relative number based on the 16S numbers) in one metagenomics sequencing dataset. We extracted the 16S reads from metagenomics data 
 
 
-## Copy number correction by Copywriter database and estimate cell number
 
-  After obtain the microbial community structure information, the Copywriter Greengene database of Copy number of each lineage was used to correct the community information according to copy numbers information. 
 
-    Perl copy_correct.pl <community.txt> <corrected_community.txt>
+  
 
-    
-
-These functions are all incorporated into the Ublastx_Stage_one pipeline as parameters 
