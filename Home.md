@@ -33,7 +33,17 @@ SampleID | Name | Category | Librarysize
 
 When meta-data.txt is prepared, then put all your fastq files into one directory in your local system (notice the name of your fastq files should be Name_1.fq and Name_2.fq). your can give -h to show the help information. Examples could be found in source directory example, in example directory run test:   
 
-`../ublastx_v1.1_stage_one  -i inputfqs -o testoutdir -m meta-data.txt`  
+`../ublastx_v1.1_stage_one  -i inputfqs -o testoutdir -m meta-data.txt`   
+    
+    Usage: ./ublastx_stage_one -i <Fq input dir> -m <Metadata_map.txt> -o <output dir> -n [number of threads] -f [fa|fq] -z -h  -c    
+        -i Input files directory, required
+        -m meta data file, required
+        -o Output files directory, default current directory
+        -n number of threads used for usearch, default 1
+        -f the format of processed files, default fq
+        -z whether the fq files were .gz format, if -z, then firstly gzip -d, default(none) 
+        -c This option fulfill copy number correction by Copywriter database to transfrom 16S information into cell number [ direct searching hyper variable region database by usearch]
+        -h print this help information 
 
 This step will search reads against Structural ARG database and 16 greengene non-redundant 85 OTUs database to identify potential ARG reads and 16S reads. This step will generate searching results files for each fastq.  This step also obtain the microbial community structure information of samples by searching against hyper-variable region database, and then perform copy number correction using Copyrighter copy number database (release date) to finally estimate the cell number of samples.
  
