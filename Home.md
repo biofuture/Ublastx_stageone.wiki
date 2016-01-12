@@ -14,7 +14,7 @@ To run Ublastx, users should download the stage one source code into local compu
 3. Generate a PcoA of users samples with other typical environment samples such as human gut, ocean and sediment to show the relationship of user concerned samples with already sequenced environment.
 
 ###clone source code into local computer
-    git clone  git@github.com:biofuture/Ublastxv1.1_stageone.git  
+    git clone  https://github.com/biofuture/Ublastx_stageone.git
 ###Prepare the meta-data file of your samples
  To run the stage one pipeline, users need to prepare relative meta-data.txt file and put all the pair-end fastq file into one directory  
 Example of meta-data file **meta-data.txt**  Tips:   
@@ -33,7 +33,7 @@ SampleID | Name | Category | Librarysize
 
 When meta-data.txt is prepared, then put all your fastq files into one directory in your local system (notice the name of your fastq files should be Name_1.fq and Name_2.fq). your can give -h to show the help information. Examples could be found in source directory example, in example directory run test:   
 
-`../ublastx_v1.1_stage_one  -i inputfqs -o testoutdir -m meta-data.txt`   
+`../ublastx_stage_one  -i inputfqs -o testoutdir -m meta-data.txt -c`   
     
     Usage: ./ublastx_stage_one -i <Fq input dir> -m <Metadata_map.txt> -o <output dir> -n [number of threads] -f [fa|fq] -z -h  -c    
         -i Input files directory, required
@@ -42,39 +42,43 @@ When meta-data.txt is prepared, then put all your fastq files into one directory
         -n number of threads used for usearch, default 1
         -f the format of processed files, default fq
         -z whether the fq files were .gz format, if -z, then firstly gzip -d, default(none) 
-        -c This option fulfill copy number correction by Copywriter database to transfrom 16S information into cell number [ direct searching hyper variable region database by usearch]
+        **-c This option fulfill copy number correction by Copywriter database to transfrom 16S information into cell number [ direct searching hyper variable region database by usearch]**
         -h print this help information 
 
-This step will search reads against Structural ARG database and 16 greengene non-redundant 85 OTUs database to identify potential ARG reads and 16S reads. This step will generate searching results files for each fastq.  This step also obtain the microbial community structure information of samples by searching against hyper-variable region database, and then perform copy number correction using Copyrighter copy number database (release date) to finally estimate the cell number of samples.
+This step will search reads against Structural ARG database and 16 greengene non-redundant 85 OTUs database to identify potential ARG reads and 16S reads. This step will generate searching results files for each fastq.  This step also obtain the microbial community structure information of samples by searching against hyper-variable region database, and then perform copy number correction using Copyrighter copy number database (release date) to finally estimate the cell number of samples **by setting the option -c**.
  
-Then using another scripts, we will generate the files for stage two of Ublastx.   
-` perl merge_extracted_fa_update_metadate.pl  <Indir> <outdir> <meta_data_in> <meta_data_out> <extracted fasta>`  
+The results are in testoutdir/, it looks like this:
 
-* \<Indir\> is the input directory of your fastq files
-* \<outdir\> is the testourdir
-* \<meta_data_in\> is the meta-data.txt
-* \<meta_data_out\> is the meta-data file for stage two analysis
-* \<extracted fasta\> is the potential reads from all users metagenomics datasets
+    extracted.fa                       SWHAS104_1.16s
+    meta_data_online.txt               SWHAS104.16s_1v6.us
+    STAS_1.16s                         SWHAS104.16s_2v6.us    
+    STAS.16s_1v6.us                    SWHAS104.16s_hvr_community.adjust.txt
+    STAS.16s_2v6.us                    SWHAS104.16s_hvr_community.txt
+    STAS.16s_hvr_community.adjust.txt  SWHAS104.16s_hyperout.txt
+    STAS.16s_hvr_community.txt         SWHAS104_1.us
+    STAS.16s_hyperout.txt              SWHAS104_2.16s
+    STAS_1.us                          SWHAS104_2.us
+    STAS_2.16s                         SWHAS104.extract_1.fa
+    STAS_2.us                          SWHAS104.extract_2.fa
+    STAS.extract_1.fa                  ublastx_bash_Tue-Jan-12-11:21:03-2016.sh
+    STAS.extract_2.fa
 
-The above script will merged all the extracted potential ARG reads into one fasta file and add three column size of each sample (# of reads) , 16S copies (# of reads) and cell number into meta-data file to generate the meta_data_online.txt
- 
-The example runs like this, in directory example/ after running stage one pipeline  
-`perl ../merge_extracted_fa_update_metadate.pl  inputfqs testoutdir meta-data.txt meta-data-online.txt extracted.merge.fasta`  
+The **extracted.fa** and **meta_data_online.txt** are two files needed for ublastx_stage_two analysis.
 
 The meta-data-online.txt looks like this 
 
 SampleID | Name | Category | Librarysize | #ofreads | #of16Sreads| #ofCell
 ---------|------|-----------|------------|----------|-------|-------- 
- 1       | STAS | ST  |         300  |
- 2       | SWHAS104 | SWH  |         300  |
+ 1       | STAS | ST  |         300  |200000 | 156  |   5.90
+ 2       | SWHAS104 | SWH  |         300  |200000 | 179 |    5.31
 
 ###Stage two pipeline on Galaxy system and download results
 
-Go to http://147.8.134.193:4432 and using the module ARG_Annotation.  
+Go to http://smile.hku.hk/SARGs and using the module ARG_Annotation.  
 
-1. Using Get data module to upload the extracted fasta file and meta_data_out file generated in stage one into Galaxy  
+1. Using **Load data** module to upload the extracted fasta file and meta_data_out file generated in stage one into Galaxy  
 2. Click ARG_Annotation and select your uploaded files  
-3. For \"Column in Metadata:\" chose the column you want to classify your samples  
+3. For \"Column in Metadata:\" chose the column you want to classify your samples (in examples: 3) 
 
 Click submit and you can find four output files for your information
 
