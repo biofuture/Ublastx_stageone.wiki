@@ -96,7 +96,7 @@ Finally, we obtained the Greengene 16S rRNA gene reference V6 database: [RefHVR.
 
     usearch -ublast fq -db  RefHVR.V6.udb  -evalue 1e-5 -accel 0.5 -blast6out us16s2v6 -threads 4 -strand both  -maxaccepts 10 -query_cov 0.2 -target_cov 0.5 -id 0.9
 
-To retrieve those fragment V6 reads, we set a minimum coverage of database with 0.5, the reads contain fragment V6 region is not count as 1 but divided to average length of v6, we use the average length of HVR.V6 65 bps. Any reads cover less than 0.5 of the V6 region are excluded. We allow a maximum of 10 database hits for each 16S reads and we will assign the taxonomy of the reads according to the LCA of the 10 hits.
+A minimum coverage of reads (0.2) and target (0.5) of hyper variable are required to remove those too short fragment matching. A maximum of 10 hits for each reads were kept and the taxonomy of the read was obtained by finding the common taxonomy of 10 hit references. In details, we check whether the species assignment of the 10 hits have two third the same classification, if so, the read is assigned to the species, otherwise we check the upper level genus, and so on until we find the consistent taxonomy. Then the read is assigned to that taxon. Since there are fragment regions in reads contain the target hyper variable region, we also consider the length of these fragment regions while calculating the abundance of microbial community. The length was divided by the average of V6 lengh (66.2 bps) in database to scale the abundance.
 
 **Extracted all reads belonging to the selected hyper variable regions**
     
@@ -119,4 +119,3 @@ These functions are all incorporated into the Ublastx_Stage_one pipeline and can
 
 
   
-
