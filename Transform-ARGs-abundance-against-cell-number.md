@@ -94,8 +94,8 @@ Finally, we obtained the Greengene 16S rRNA gene reference V6 database: [RefHVR.
 
 **Determine microbial community by extracting 16S rRNA gene hyper variable regions from shotgun metagnomics sequencing**
 
-    usearch -ublast fq -db  RefHVR.V6.udb  -evalue 1e-5 -accel 0.5 -blast6out us16s2v6 -threads 4 -strand both  -maxaccepts 10 -query_cov 0.2 -target_cov 0.5
- 
+    usearch -ublast fq -db  RefHVR.V6.udb  -evalue 1e-5 -accel 0.5 -blast6out us16s2v6 -threads 4 -strand both  -maxaccepts 10 -query_cov 0.2 -target_cov 0.5 -id 0.9
+
 To retrieve those fragment V6 reads, we set a minimum coverage of database with 0.5, the reads contain fragment V6 region is not count as 1 but divided to average length of v6, we use the average length of HVR.V6 65 bps. Any reads cover less than 0.5 of the V6 region are excluded. We allow a maximum of 10 database hits for each 16S reads and we will assign the taxonomy of the reads according to the LCA of the 10 hits.
 
 **Extracted all reads belonging to the selected hyper variable regions**
