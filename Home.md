@@ -75,7 +75,7 @@ SampleID | Name | Category | Librarysize | #ofreads | #of16Sreads| **#ofCell**
 
 ###Stage two pipeline on Galaxy system and download results
 
-Go to http://smile.hku.hk/SARGs and using the module ARG_Annotation.  
+Go to http://smile.hku.hk/SARGs and using the module ARG_OAP.  
 
 1. Using **ARG_OAP** -> **Upload Files** module to upload the extracted fasta file and meta_data_online.txt file generated in stage one into Galaxy  
 2. Click **ARG_OAP** and **Ublast_stagetwo**, select your uploaded files  
