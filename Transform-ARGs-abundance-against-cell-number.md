@@ -108,9 +108,9 @@ A minimum coverage of reads (0.2) and target (0.5) of hyper variable are require
 
 **Copy number correction**
 
-  After obtaining the microbial community structure information, the Copywriter Greengene database of Copy number of each lineage was used to correct the community information according to copy numbers information. 
+  After obtaining the microbial community structure information, the CopyRigter Greengene database of Copy number of each lineage was used to correct abundance of each taxon and estimate the average copy number of the whole community. 
 
-    perl copy_correction.pl  community.out Copyrighter_db_gg.txt corrected.community.out
+    perl copy_correction.pl  community.out Copyrighter_db_gg.txt community.average.copy.txt
 
 These functions are all incorporated into the Ublastx_Stage_one pipeline and can be found in directory bin/
 
