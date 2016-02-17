@@ -22,7 +22,7 @@ _The chosen of which hyper variable region is relay on the sequencing strategies
 The finally obtained 16S RefHVR.V6 cover **97.5%** sequences of gg_13_5, i.e. 1,230,962 out of 1,262,986. After unique all the V6 sequences, we obtained 143,079 unique 16S V6 HVRs. The taxonomy of each unique V6 variable is generated according to lowest common ancestor (LCA) for all the full length 16S contain the same V6 region.     
 The HVRs V6 database can be download: [RefHVR.V6](https://github.com/biofuture/Ublastx_stageone/blob/master/DB/RefHVR.V6.fa) and [RefHVR.V6.taxonomy](https://github.com/biofuture/Ublastx_stageone/blob/master/DB/RefHVR.V6.taxonomy.txt). We will support other hyper variable regions in the future.
 
-**Detail steps to construct the hyper variable database: ** 
+**Detail steps to construct the hyper variable database:**     
 
 _1. Divided Greengene database into Bacteria and Archaea domain and perform exact matching by primer sets_
  
