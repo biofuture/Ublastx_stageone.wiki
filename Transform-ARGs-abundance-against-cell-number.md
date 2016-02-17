@@ -11,7 +11,7 @@ _We add all these functions into our ublastx_stage_one pipeline by a parameter -
 
 **Constructing 16S rRNA gene hyper variable regions (HVRs)  database from Greengene database**
  
-To construct the HVRs database, we substrate the HVRs from Greengene database (gg_13_5) to obtain the database by primer matching. The process contain two steps: 
+To construct the HVRs database, we substrate the HVRs from Greengene database (gg_13_5) to obtain the database by primer matching. The process contain three steps: 
 
 1. Find the HVRs by exact matching of primer sets; forward and reverse primers are both exactly match.
 2. For those sequences in Greengene database non-exact matched primers , using [fuzznuc] (http://emboss.sourceforge.net/apps/cvs/emboss/apps/fuzznuc.html) in EMBOSS6.6.0.0 to perform pattern searching of primers against sequences by allowing 1 mismatch in primers.
