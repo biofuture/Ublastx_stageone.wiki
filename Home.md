@@ -36,7 +36,7 @@ SampleID | Name | Category | Librarysize
 
 When meta-data.txt is prepared, then put all your fastq files into one directory in your local system (notice the name of your fastq files should be Name_1.fq and Name_2.fq). your can give -h to show the help information. Examples could be found in source directory example, in example directory run test:   
 
-**Notice: for large fastq files, the memory requirement will over 4Gb and 32 bit usearch will report an error message and only 64 bit usearch could be used. To tackle this problem, we write a script to split the big fastq files into smaller one so that 32 bit usearch can be used. **
+**Notice: for large fastq files, the memory requirement will over 4Gb and 32 bit usearch will report an error message and only 64 bit usearch could be used. To tackle this problem, we write a script to split the big fastq files into smaller one so that 32 bit usearch can be used. The script is **split_big_files.pl** **  
 
 `nohup ../ublastx_stage_one  -i inputfqs -o testoutdir -m meta-data.txt -c -n 2`   
     
