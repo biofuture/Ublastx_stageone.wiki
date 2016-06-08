@@ -10,4 +10,4 @@ This page include the frequently asked questions:
 
 **3. Whether Ublastx could process single end fastq files or not?**    
 
-   **A:** Currently Ublastx could only process pair-end metagenomics sequences. There are optional way to process single end sequences. As Ublastx currently do not consider the pair-end relationship and process reads separately, users can split the single end sequences into two files and pretend that the two are a pair, the pipeline could run without any problem.
+   **A:** Currently Ublastx could only process pair-end metagenomics sequences. There are optional ways to process single end sequences. As Ublastx currently do not consider the pair-end relationship and process reads separately, one way is that users can split the single end sequences into two files and pretend that the two separated files are a pair, the pipeline could run without any problem.
