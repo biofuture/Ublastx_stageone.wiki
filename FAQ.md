@@ -27,6 +27,6 @@ This page include the frequently asked questions:
     STAS.extract_1.fa                 extracted ARGs-like sequences from 1.fastq
     STAS.extract_2.fa                 extracted ARGs-like sequences from 2.fastq
     STAS.16s_hyperout.txt             extracted 16S hyper variable region reads fasta format               
-    STAS.16s_hvr_community.txt        The microbial community structure information derived by assignment of the extracted HVR sequences         
+    STAS.16s_hvr_community.txt        The microbial community structure information derived by assignment of the extracted HVR sequences; the quantification is absolute abundance of that sample, fragment sequences are counted by the ratio of the fragment         
     STAS.16s_hvr_normal.copy.txt      The calculated average copy number using community information and amplicon CopyRighter database  
     ublastx_bash_Mon-Feb-1-16:20:59-2016.sh   the shell file contains all the commands running in the pipeline 
