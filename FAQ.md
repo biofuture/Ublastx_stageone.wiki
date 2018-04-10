@@ -3,6 +3,7 @@ This page include the frequently asked questions:
 **1. Why the usearch stop working as out of memory?**    
 
    **A:** As 32 bit usearch only work with  small data sets with memory requirement less than 4Gbs, if the memory exceeds 4Gbps, 64 bit usearch should be used, or users can split there input files into smaller ones. We suggest users to divide the big input fastq files into smaller ones and finally merge all the output matrix of ARGs abundance to get the final results. Under linux system using split -n 10 will divide the input files into ten parts and then users can rename different parts to make it appropriate for ublastx_stage_one. At current stage user need to buy the 64 bit usearch to remove the memory limitation problem.
+     **In the version 2 updation, we added and option -s for big data which will cause out of memory problem.**   
 
 **2. Where to download the CARD and ARDB database?**    
     
